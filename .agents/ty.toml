@@ -1,0 +1,11 @@
+# Type-check configuration for the MCP server scripts under .agents/skills/*/scripts.
+# The data-plane package keeps its own settings in tools/golden_duckie/pyproject.toml.
+
+[environment]
+python-version = "3.14"
+
+[rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+unsound-return = "error"
+possibly-unresolved-reference = "warn"

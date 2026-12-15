@@ -1,0 +1,71 @@
+[project]
+name = "golden-duckie"
+version = "1.0.0"
+description = "ALL-IN-ONE toolkit of A-share market data, technical analysis and portfolio management"
+readme = "README.md"
+requires-python = ">=3.14"
+license = "MIT"
+dependencies = [
+  "curl-cffi>=0.17",
+  "httpx>=0.28",
+  "mcp>=2.4",
+  "mistune>=3.4",
+  "pdf_oxide>=0.3",
+  "polars>=1.0",
+  "polars-talib>=0.2",
+  "pydantic>=2.10",
+  "pydantic-settings>=2.10",
+  "wrchart>=0.2",
+]
+
+[project.scripts]
+golden-duckie = "golden_duckie.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.17"]
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest]
+minversion = "9.0"
+pythonpath = ["src"]
+strict = true
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+extend-exclude = ["src/golden_duckie/workflows/assets"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "ASYNC", "DTZ", "PTH", "RET"]
+extend-select = ["ANN", "PYI"]
+ignore = [
+  # Chinese text legitimately contains full-width punctuation.
+  "RUF001",
+  "RUF002",
+  "RUF003",
+  # Timeouts are forwarded to httpx, not implemented with asyncio.timeout.
+  "ASYNC109",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# visualize.py embeds the HTML/CSS/JS chart template in a Python string.
+"src/golden_duckie/workflows/visualize.py" = ["E501"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"golden_duckie.workflows" = ["assets/*.css"]
+
+[tool.ty.rules]
+all = "error"
+
+[tool.ty.analysis]
+return-type-inference = "always"
+
+[tool.ty.environment]
+python = "../../.venv"

@@ -1,0 +1,113 @@
+:root {
+  color-scheme: light;
+
+  --page-bg: #fafafa;
+  --page-fg: #1a1a1a;
+  --page-muted: #6b6b6b;
+
+  --chart-bg: #fafafa;
+  --chart-text: #1a1a1a;
+  --chart-grid: #ececec;
+  --chart-border: #d4d4d4;
+  --chart-crosshair: #666666;
+  --chart-crosshair-label-bg: #333333;
+  --chart-crosshair-label-fg: #ffffff;
+  --chart-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+
+  --candle-up: #ef5350;
+  --candle-down: #26a69a;
+  --volume-up: rgba(239, 83, 80, 0.55);
+  --volume-down: rgba(38, 166, 154, 0.55);
+
+  --macd-dif: #f6c343;
+  --macd-dea: #42a5f5;
+  --vol-ma-1: #f6c343;
+  --vol-ma-2: #42a5f5;
+  --vol-ma-3: #ab47bc;
+
+  --boll-upper: #f6c343;
+  --boll-middle: #42a5f5;
+  --boll-lower: #ab47bc;
+
+  --legend-up: var(--candle-up);
+  --legend-down: var(--candle-down);
+  --pane-gap: 6px;
+  --pane-radius: 6px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page-bg: #14141e;
+  --page-fg: #e8e8e8;
+  --page-muted: #9e9e9e;
+
+  --chart-bg: #1a1a1a;
+  --chart-text: #ffffff;
+  --chart-grid: #2a2a2a;
+  --chart-border: #333333;
+  --chart-crosshair: #666666;
+  --chart-crosshair-label-bg: #ffffff;
+  --chart-crosshair-label-fg: #000000;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--chart-font);
+}
+
+.wrap {
+  padding: 16px 20px 8px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.meta {
+  color: var(--page-muted);
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  color: var(--page-muted);
+  min-height: 18px;
+  margin: 0 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend .up {
+  color: var(--legend-up);
+}
+
+.legend .down {
+  color: var(--legend-down);
+}
+
+.pane {
+  width: 100%;
+  border: 1px solid var(--chart-border);
+  border-radius: var(--pane-radius);
+  margin-bottom: var(--pane-gap);
+}
+
+.pane:last-child {
+  margin-bottom: 0;
+}
+
+.foot {
+  color: var(--page-muted);
+  font-size: 12px;
+  padding: 8px 20px 18px;
+}

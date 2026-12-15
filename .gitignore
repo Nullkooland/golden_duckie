@@ -1,0 +1,37 @@
+# Exclude local data.
+/data/
+/research/
+*.pdf
+*.html
+*.svg
+*.png
+*.parquet
+
+# Exclude venv
+.venv
+
+# Exclude uv lock.
+*.lock
+
+# Exclude VSCode settings.
+.vscode/
+
+# Exclude agent memories
+/docs/memory-notes/
+
+# Exclude Python build artefacts.
+build/
+dist/
+*.egg-info/
+
+# Exclude cache and temp files.
+temp/
+.cache/
+.*cache/
+__pycache__/
+*.pyc
+.DS_Store
+*~
+
+# Exclude references dir.
+/references/

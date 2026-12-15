@@ -1,0 +1,9 @@
+{
+  "defaultTools": [
+    "+codemode",
+    "+ls",
+    "+find",
+    "+grep"
+  ],
+  "pendantBackgroundTerminals": true
+}

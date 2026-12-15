@@ -1,0 +1,11 @@
+# Workspace-root ty configuration for commands invoked from the repository root.
+# The project-level mirror lives in tools/golden_duckie/pyproject.toml.
+
+[rules]
+all = "error"
+
+[analysis]
+return-type-inference = "always"
+
+[environment]
+python = ".venv"

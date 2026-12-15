@@ -1,0 +1,19 @@
+# Lint configuration for the MCP server scripts under .agents/skills/*/scripts.
+# The data-plane package keeps its own settings in tools/golden_duckie/pyproject.toml.
+line-length = 100
+target-version = "py314"
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "ASYNC", "DTZ", "PTH", "RET"]
+extend-select = ["ANN", "PYI"]
+ignore = [
+  # Chinese text legitimately contains full-width punctuation.
+  "RUF001",
+  "RUF002",
+  "RUF003",
+  # Timeouts are forwarded to httpx, not implemented with asyncio.timeout.
+  "ASYNC109",
+]
+
+[lint.isort]
+known-first-party = ["golden_duckie"]

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "polars_mcp": {
+      "description": "Polars API reference: keyword search, class/namespace browsing, exact signatures/docstrings and conceptual guides",
+      "protocol": "2026-07-28",
+      "command": ".venv/bin/python",
+      "args": [
+        ".agents/skills/polars/scripts/server.py"
+      ]
+    },
+    "web_search": {
+      "description": "Web search and page fetch as Markdown via DeepSeek's search engine",
+      "protocol": "2026-07-28",
+      "command": ".venv/bin/python",
+      "args": [
+        ".agents/skills/web_search/scripts/server.py"
+      ]
+    },
+    "astock_data": {
+      "description": "A-share, index, OTC fund, spot gold, base-metal, crude-oil and live-hog market data: quotes, K-lines, local Parquet cache, fund flow, financial statements (report/balance/indicators), stock profile, corporate events, research reports, consensus forecasts, CN treasury yield curve/history, index constituents, board stocks and limit-up pool",
+      "protocol": "2026-07-28",
+      "command": ".venv/bin/python",
+      "args": [
+        ".agents/skills/astock_data/scripts/server.py"
+      ]
+    },
+    "astock_analysis": {
+      "description": "Single-stock A-share analysis: technical indicators, signals, window stats, level distance, relative performance and charts; terminal value / implied expectations, NOPAT/ROIC/WACC and sensitivity, A-share/HK equity beta and rolling history, A/H share snapshot, market-implied ERP, 7-metric quality screen (single/batch), earnings-season report review (single/batch), and forecast consensus aggregation/cross-validation",
+      "protocol": "2026-07-28",
+      "command": ".venv/bin/python",
+      "args": [
+        ".agents/skills/astock_analysis/scripts/server.py"
+      ]
+    },
+    "portfolio_analysis": {
+      "description": "CNY portfolio arithmetic and tracking: weights, MA deviations, glide paths, rebalance, cash-flow splits, triggers, migration tranches, valuation cross-checks, warn-only document audit, append-only Parquet ledger and document/ledger/market reconciliation",
+      "protocol": "2026-07-28",
+      "command": ".venv/bin/python",
+      "args": [
+        ".agents/skills/portfolio_analysis/scripts/server.py"
+      ]
+    }
+  }
+}
